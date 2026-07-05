@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المزرعة | AL-MAZRA'A - الأكوابونيك المستدام في الجزائر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* الألوان مستخرجة من الشعار */
+    --green-dark:#2e6b3e;   /* أخضر النباتات الغامق */
+    --green:#4a9e5c;        /* أخضر متوسط */
+    --green-light:#7bc47f;  /* أخضر فاتح */
+    --blue:#3a7ca5;         /* أزرق الماء */
+    --blue-dark:#2c5d7c;    /* أزرق غامق */
+    --beige:#f4f1e8;        /* بيج الخلفية */
+    --cream:#faf8f2;        /* كريمي فاتح */
+    --ink:#1e2e24;          /* لون النص الداكن */
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+
+  /* ===== الشريط العلوي ===== */
+  header{position:fixed;top:0;right:0;left:0;z-index:1000;
+    background:rgba(250,248,242,.85);backdrop-filter:blur(10px);
+    box-shadow:0 2px 20px rgba(46,107,62,.08);transition:.3s}
+  nav{max-width:1200px;margin:auto;display:flex;align-items:center;
+    justify-content:space-between;padding:14px 24px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:900;
+    font-size:22px;color:var(--green-dark)}
+  .logo-mark{width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:22px;box-shadow:0 4px 12px rgba(58,124,165,.3)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--ink);font-weight:600;
+    font-size:15px;position:relative;transition:.3s}
+  .nav-links a::after{content:'';position:absolute;bottom:-6px;right:0;
+    width:0;height:2px;background:var(--green);transition:.3s}
+  .nav-links a:hover{color:var(--green)}
+  .nav-links a:hover::after{width:100%}
+  .btn{display:inline-block;padding:12px 28px;border-radius:30px;
+    background:linear-gradient(135deg,var(--green),var(--green-dark));
+    color:#fff;text-decoration:none;font-weight:700;border:none;
+    cursor:pointer;transition:.3s;box-shadow:0 6px 18px rgba(46,107,62,.25)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,107,62,.35)}
+  .btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+    box-shadow:0 6px 18px rgba(58,124,165,.25)}
+  .menu-toggle{display:none;font-size:28px;background:none;border:none;
+    color:var(--green-dark);cursor:pointer}
+
+  /* ===== القسم الترحيبي ===== */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;
+    background:linear-gradient(135deg,var(--beige) 0%,var(--cream) 100%);
+    overflow:hidden;padding-top:80px}
+  .hero::before{content:'';position:absolute;top:-15%;left:-10%;
+    width:500px;height:500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(123,196,127,.25),transparent 70%)}
+  .hero::after{content:'';position:absolute;bottom:-20%;right:-5%;
+    width:450px;height:450px;border-radius:50%;
+    background:radial-gradient(circle,rgba(58,124,165,.2),transparent 70%)}
+  .hero-inner{max-width:1200px;margin:auto;padding:0 24px;display:grid;
+    grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+  .hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.25;
+    color:var(--green-dark);margin-bottom:20px}
+  .hero h1 span{background:linear-gradient(120deg,var(--blue),var(--green));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:18px;color:#4a5a50;margin-bottom:32px;max-width:520px}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-visual{display:flex;justify-content:center;align-items:center}
+  .hero-circle{width:340px;height:340px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green-light),var(--blue));
+    display:flex;align-items:center;justify-content:center;font-size:130px;
+    color:#fff;box-shadow:0 30px 60px rgba(46,107,62,.3);
+    animation:float 5s ease-in-out infinite;position:relative}
+  .hero-circle::before{content:'';position:absolute;inset:-18px;
+    border:2px dashed rgba(74,158,92,.4);border-radius:50%;
+    animation:spin 25s linear infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ===== شريط الإحصائيات ===== */
+  .stats{background:var(--green-dark);padding:50px 24px}
+  .stats-inner{max-width:1000px;margin:auto;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat h3{font-size:42px;font-weight:900;color:#fff}
+  .stat p{color:var(--green-light);font-weight:600}
+
+  /* ===== الأقسام العامة ===== */
+  section{padding:90px 24px}
+  .container{max-width:1200px;margin:auto}
+  .section-title{text-align:center;margin-bottom:60px}
+  .section-title span{color:var(--blue);font-weight:700;font-size:15px;
+    letter-spacing:1px;text-transform:uppercase}
+  .section-title h2{font-size:clamp(28px,4vw,42px);font-weight:900;
+    color:var(--green-dark);margin-top:8px}
+  .section-title p{color:#5a6a60;max-width:600px;margin:14px auto 0}
+
+  /* ===== الخدمات ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:#fff;border-radius:20px;padding:36px 28px;
+    box-shadow:0 10px 40px rgba(46,107,62,.08);transition:.4s;
+    border:1px solid rgba(74,158,92,.1)}
+  .card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(46,107,62,.18)}
+  .card-icon{width:70px;height:70px;border-radius:18px;
+    background:linear-gradient(135deg,var(--green-light),var(--blue));
+    display:flex;align-items:center;justify-content:center;font-size:34px;
+    margin-bottom:22px;color:#fff}
+  .card h3{font-size:21px;color:var(--green-dark);margin-bottom:12px}
+  .card p{color:#5a6a60;font-size:15px}
+
+  /* ===== قسم "من نحن" ===== */
+  .about{background:var(--beige)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about-visual{height:400px;border-radius:24px;
+    background:linear-gradient(135deg,var(--green),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-size:150px;color:rgba(255,255,255,.9);
+    box-shadow:0 20px 50px rgba(58,124,165,.25)}
+  .about-text h2{font-size:34px;color:var(--green-dark);margin-bottom:20px}
+  .about-text p{color:#5a6a60;margin-bottom:18px}
+  .feature-list{list-style:none;margin-top:20px}
+  .feature-list li{display:flex;align-items:center;gap:12px;
+    margin-bottom:14px;font-weight:600;color:var(--ink)}
+  .feature-list li::before{content:'✓';width:26px;height:26px;flex-shrink:0;
+    background:var(--green);color:#fff;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+
+  /* ===== قسم الدعوة للاستثمار ===== */
+  .cta{background:linear-gradient(135deg,var(--green-dark),var(--blue-dark));
+    text-align:center;border-radius:0}
+  .cta h2{color:#fff;font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+  .cta p{color:rgba(255,255,255,.85);max-width:600px;margin:0 auto 30px;font-size:18px}
+  .btn-white{background:#fff;color:var(--green-dark)}
+
+  /* ===== نموذج التواصل ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .contact-info h2{font-size:32px;color:var(--green-dark);margin-bottom:20px}
+  .contact-info p{color:#5a6a60;margin-bottom:26px}
+  .contact-item{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .contact-item .ci-icon{width:48px;height:48px;border-radius:12px;
+    background:linear-gradient(135deg,var(--green-light),var(--blue));
+    display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+  form{background:#fff;padding:36px;border-radius:20px;
+    box-shadow:0 10px 40px rgba(46,107,62,.1)}
+  form input,form textarea{width:100%;padding:14px 18px;margin-bottom:16px;
+    border:1.5px solid #e0e5df;border-radius:12px;font-family:inherit;
+    font-size:15px;transition:.3s}
+  form input:focus,form textarea:focus{outline:none;border-color:var(--green)}
+  form button{width:100%}
+
+  /* ===== التذييل ===== */
+  footer{background:var(--ink);color:#c8d2cc;padding:50px 24px 24px;text-align:center}
+  .footer-logo{font-size:26px;font-weight:900;color:#fff;margin-bottom:14px;
+    display:flex;align-items:center;justify-content:center;gap:10px}
+  .footer-social{display:flex;gap:14px;justify-content:center;margin:20px 0}
+  .footer-social a{width:44px;height:44px;border-radius:50%;
+    background:rgba(255,255,255,.1);display:flex;align-items:center;
+    justify-content:center;color:#fff;text-decoration:none;
+    font-size:18px;transition:.3s}
+  .footer-social a:hover{background:var(--green);transform:translateY(-3px)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);
+    margin-top:24px;padding-top:20px;font-size:14px}
+
+  /* ===== ظهور تدريجي عند التمرير ===== */
+  .reveal{opacity:0;transform:translateY(40px);transition:.8s}
+  .reveal.show{opacity:1;transform:translateY(0)}
+
+  /* ===== الاستجابة للجوال ===== */
+  @media(max-width:900px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-visual{order:-1}
+    .hero-circle{width:240px;height:240px;font-size:90px}
+    .cards{grid-template-columns:1fr}
+    .stats-inner{grid-template-columns:1fr 1fr}
+    .nav-links{position:fixed;top:72px;right:0;left:0;flex-direction:column;
+      background:var(--cream);padding:24px;gap:18px;transform:translateY(-150%);
+      transition:.4s;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+    .nav-links.open{transform:translateY(0)}
+    .menu-toggle{display:block}
+  }
+</style>
+</head>
+<body>
+
+<!-- الشريط العلوي -->
+<header>
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">🌱</div>
+      المزرعة
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#invest">الاستثمار</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <a href="#contact" class="btn">استشارة مجانية</a>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<!-- القسم الترحيبي -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>نُطوّر أنظمة زراعية <span>مستدامة</span> بتقنية الأكوابونيك</h1>
+      <p>المزرعة – رواد التنمية المستدامة للأنظمة الزراعية في الجزائر. نجمع بين الأسماك والنباتات والماء في نظام بيئي متكامل ينتج غذاءً نظيفاً ويحفظ الموارد.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn">ابدأ مشروعك</a>
+        <a href="#services" class="btn btn-blue">اكتشف حلولنا</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle">🐟🌿</div>
+    </div>
+  </div>
+</section>
+
+<!-- الإحصائيات -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><h3>90%</h3><p>توفير في المياه</p></div>
+    <div class="stat"><h3>0</h3><p>مبيدات كيميائية</p></div>
+    <div class="stat"><h3>2×</h3><p>إنتاجية أعلى</p></div>
+    <div class="stat"><h3>100%</h3><p>غذاء طبيعي</p></div>
+  </div>
+</div>
+
+<!-- الخدمات -->
+<section id="services">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>ما نقدمه</span>
+      <h2>حلولنا في الأكوابونيك</h2>
+      <p>من الأنظمة الصغيرة للبحث والتطوير إلى المزارع التجارية الكبيرة، نصمم ونبني وندير أنظمة عالية الكفاءة.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-icon">🏗️</div>
+        <h3>التصميم والإنشاء</h3>
+        <p>نصمم أنظمة أكوابونيك مخصصة تناسب مناخ الجزائر ومساحتك، بأعلى معايير الجودة والكفاءة.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">💧</div>
+        <h3>إدارة الأنظمة</h3>
+        <p>خدمات تشغيل وصيانة متكاملة تضمن استمرار عمل نظامك البيئي بكفاءة على المدى الطويل.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📊</div>
+        <h3>الاستشارات الزراعية</h3>
+        <p>خبرة فنية وتخطيط تجاري ومالي لمساعدتك على تحقيق أقصى ربحية واستدامة لمشروعك.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🐟</div>
+        <h3>تربية الأسماك</h3>
+        <p>حلول متكاملة للاستزراع السمكي تدمج بين إنتاج البروتين وتغذية النباتات طبيعياً.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🌿</div>
+        <h3>الزراعة بدون تربة</h3>
+        <p>إنتاج خضروات طازجة على مدار العام بدون تربة وبأقل استهلاك للمياه والمساحة.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🎓</div>
+        <h3>التدريب والتأهيل</h3>
+        <p>برامج تدريبية لنقل المعرفة وتمكين المزارعين من إدارة أنظمتهم باحترافية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- من نحن -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">🌳</div>
+      <div class="about-text reveal">
+        <h2>من نحن</h2>
+        <p>"المزرعة" مبادرة جزائرية رائدة في التنمية المستدامة للأنظمة الزراعية، نؤمن بأن مستقبل الغذاء يكمن في التناغم بين الطبيعة والتقنية.</p>
+        <p>نساعد المزارعين والمستثمرين على بناء أنظمة أكوابونيك ذكية تحقق الأمن الغذائي المحلي وتحافظ على البيئة.</p>
+        <ul class="feature-list">
+          <li>تقنيات مبتكرة تناسب المناخ الجزائري</li>
+          <li>فريق هندسي وزراعي متخصص</li>
+          <li>حلول متكاملة من التخطيط حتى التشغيل</li>
+          <li>التزام حقيقي بالاستدامة البيئية</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- الدعوة للاستثمار -->
+<section class="cta" id="invest">
+  <div class="container">
+    <h2>انضم إلى حركة الأمن الغذائي</h2>
+    <p>استثمر في الإنتاج المستدام للغذاء – فرصة متنامية القيمة. احجز استشارتك المجانية لمدة ساعة كاملة الآن!</p>
+    <a href="#contact" class="btn btn-white">احجز استشارتك المجانية</a>
+  </div>
+</section>
+
+<!-- التواصل -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2>تواصل معنا</h2>
+        <p>لديك سؤال أو ترغب ببدء مشروعك؟ فريقنا جاهز لمساعدتك.</p>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><strong>الموقع</strong><br>الجزائر</div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><strong>البريد الإلكتروني</strong><br>contact@al-mazraa.dz</div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📱</div>
+          <div><strong>تابعنا</strong><br>@al_mazraa على إنستغرام</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault();alert('شكراً لتواصلك! سنرد عليك قريباً.');this.reset()">
+        <input type="text" placeholder="الاسم الكامل" required>
+        <input type="email" placeholder="البريد الإلكتروني" required>
+        <input type="tel" placeholder="رقم الهاتف">
+        <textarea rows="4" placeholder="رسالتك..." required></textarea>
+        <button type="submit" class="btn">إرسال الرسالة</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- التذييل -->
+<footer>
+  <div class="footer-logo">🌱 المزرعة</div>
+  <p>التنمية المستدامة للأنظمة الزراعية – الجزائر</p>
+  <div class="footer-social">
+    <a href="#">f</a>
+    <a href="#">📷</a>
+    <a href="#">in</a>
+  </div>
+  <div class="footer-bottom">
+    © 2026 المزرعة AL-MAZRA'A – جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<script>
+  // ظهور العناصر تدريجياً عند التمرير
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // تغيير الشريط العلوي عند التمرير
+  window.addEventListener('scroll',()=>{
+    const h=document.querySelector('header');
+    h.style.boxShadow = window.scrollY>50 ? '0 4px 30px rgba(46,107,62,.15)' : '0 2px 20px rgba(46,107,62,.08)';
+  });
+
+  // إغلاق القائمة عند الضغط على رابط (للجوال)
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
